@@ -1,7 +1,8 @@
-import React, { useState } from "react";
-import { useNavigate } from "react-router-dom";
-import { Box, Button, Typography, TextField, Alert } from "@mui/material";
+import React, { useEffect, useState } from "react";
+import { Link as RouterLink, useNavigate } from "react-router-dom";
+import { Box, Button, Typography, TextField, Alert, Link } from "@mui/material";
 import mainLogo from "../assets/stacka.png";
+import { fetchOrganizations } from "../api/companyApi";
 
 const TOKEN_KEY = import.meta.env.VITE_TOKEN_KEY || "app_token";
 
@@ -9,11 +10,43 @@ function Login() {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
+  const [company, setCompany] = useState(null);
   const navigate = useNavigate();
 
   const envVersion = import.meta.env.VITE_VERSION;
 
   const TOKEN_EXPIRY_HOURS = 2; // Token valid for 2 hours
+
+  useEffect(() => {
+    let isMounted = true;
+    fetchOrganizations()
+      .then((data) => {
+        const firstOrg = data?.data?.[0] || data?.[0] || null;
+        if (isMounted) setCompany(firstOrg);
+      })
+      .catch(() => {
+        if (isMounted) setCompany(null);
+      });
+
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
+  const rawCompanyLogoUrl =
+    company?.icon_logo?.url ||
+    company?.icon_logo?.[0]?.url ||
+    company?.icon_logo?.data?.url ||
+    company?.icon_logo?.data?.attributes?.url ||
+    company?.icon_logo?.data?.[0]?.url ||
+    company?.icon_logo?.data?.[0]?.attributes?.url ||
+    "";
+  const baseUrl = import.meta.env.VITE_STRAPI_URL || "";
+  const companyLogoUrl = rawCompanyLogoUrl
+    ? /^https?:\/\//i.test(rawCompanyLogoUrl)
+      ? rawCompanyLogoUrl
+      : `${baseUrl}${rawCompanyLogoUrl}`
+    : mainLogo;
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -68,13 +101,18 @@ function Login() {
           backgroundColor: "#0A0A0A",
           border: ".012rem solid #3e3e3e",
           borderRadius: 25,
-          marginTop: "2rem",
         }}
       >
         <img
           className="logoMain"
-          style={{ margin: "auto", maxWidth: "4.5rem", marginTop: "1rem" }}
-          src={mainLogo}
+          style={{
+            margin: "auto",
+            maxWidth: "4.5rem",
+            marginTop: "1rem",
+            margin: "auto",
+            display: "block",
+          }}
+          src={companyLogoUrl}
           alt=""
         />
 
@@ -118,7 +156,6 @@ function Login() {
             type="submit"
             variant="contained"
             sx={{
-              mt: 2,
               width: "100%",
               textTransform: "none",
               marginTop: "2rem",
@@ -126,6 +163,14 @@ function Login() {
           >
             Login
           </Button>
+          <Link
+            component={RouterLink}
+            to="/forgot-password"
+            underline="hover"
+            sx={{ display: "inline-block", mt: 1, mb: 1, width: "100%", textAlign: "center", margin: "auto" , fontSize: "14px", pt: "9px" }}
+          >
+            Forgot password?
+          </Link>
           {error && (
             <Alert
               severity="error"

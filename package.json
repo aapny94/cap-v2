@@ -4,18 +4,22 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "start": "vite --open --port 2332",
+    "start": "vite --open --port 55622",
     "dev": "vite",
     "build": "vite build",
+    "deploy": "npm run build && sh scripts/deploy-frontend.sh",
     "lint": "eslint .",
     "preview": "vite preview"
   },
   "dependencies": {
     "@emotion/react": "^11.14.0",
     "@emotion/styled": "^11.14.1",
+    "@mui/icons-material": "^7.3.7",
     "@mui/material": "^7.3.7",
     "@mui/styled-engine-sc": "^7.3.7",
     "@mui/x-data-grid": "^8.25.0",
+    "@react-pdf/renderer": "^4.3.2",
+    "pdf-lib": "^1.17.1",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "react-router-dom": "^7.12.0",

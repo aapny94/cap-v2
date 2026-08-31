@@ -1,0 +1,16 @@
+tunnel: 2e7b1e54-bc6b-435b-98e8-cf341cb41ba5
+credentials-file: /home/putranaaim/.cloudflared/2e7b1e54-bc6b-435b-98e8-cf341cb41ba5.json
+
+ingress:
+  - hostname: office.axstudio.xyz
+    path: /api/*
+    service: http://127.0.0.1:7788
+
+  - hostname: office.axstudio.xyz
+    path: /uploads/*
+    service: http://127.0.0.1:7788
+
+  - hostname: office.axstudio.xyz
+    service: http://127.0.0.1:7789
+
+  - service: http_status:404

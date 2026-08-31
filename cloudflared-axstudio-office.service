@@ -1,0 +1,15 @@
+[Unit]
+Description=Cloudflare Tunnel - AX Studio Office
+After=network-online.target docker.service
+Wants=network-online.target
+Requires=docker.service
+
+[Service]
+Type=simple
+User=putranaaim
+ExecStart=/usr/local/bin/cloudflared --no-autoupdate --config /home/putranaaim/axstudio-office/axstudio-office/cloudflared-axstudio-office.yml tunnel run
+Restart=always
+RestartSec=5s
+
+[Install]
+WantedBy=multi-user.target

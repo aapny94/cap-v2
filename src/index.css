@@ -24,3 +24,62 @@ body {
   min-height: 100vh;
 }
 
+.standard-page {
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(circle at 90% -15%, rgba(159, 47, 47, 0.1), transparent 30%), #0a0a0a;
+}
+
+.standard-page-header {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 1.5rem 1.5rem 0.75rem;
+  box-sizing: border-box;
+  gap: 1rem;
+}
+
+.standard-page-kicker {
+  margin: 0 0 -0.15rem;
+  color: #9f2f2f;
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  line-height: 1.8;
+  text-transform: uppercase;
+}
+
+.standard-page-title {
+  margin: 0;
+  font-size: 2.125rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.standard-page-subtitle {
+  margin: 0.35rem 0 0;
+  color: #999;
+  font-size: 0.875rem;
+}
+
+.standard-workspace {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  margin: 0.75rem 1rem 1rem;
+  overflow: hidden;
+  border: 1px solid #292929;
+  border-radius: 20px;
+  background: linear-gradient(145deg, #181818, #111);
+}
+
+.standard-workspace .MuiTableContainer-root { flex: 1; overflow: auto; }
+.standard-workspace .MuiTableCell-root { border-color: #292929; }
+.standard-workspace .MuiTableRow-root.MuiTableRow-hover:hover { background-color: rgba(159, 47, 47, 0.035); }
+
+@media (max-width: 700px) {
+  .standard-page-header { align-items: flex-start; flex-direction: column; }
+  .standard-page-title { font-size: 1.75rem; }
+}
